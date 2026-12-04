@@ -22,7 +22,7 @@ pub struct JourneyCondition {
     /// segment_membership conditions: Segment UUIDs the user must not belong to.
     #[serde(rename = "excluded_segment_ids", skip_serializing_if = "Option::is_none")]
     pub excluded_segment_ids: Option<Vec<String>>,
-    /// on_notification_action conditions: the notification action to branch on. Which actions apply depends on the sending node's channel.
+    /// on_notification_action conditions: the notification action to branch on. The sending node's channel must support it. New or changed conditions can't use not_received, not_clicked, or not_opened. Older Journeys may still store and return them.
     #[serde(rename = "action", skip_serializing_if = "Option::is_none")]
     pub action: Option<ActionType>,
     /// on_notification_action conditions: id of the sending node this action refers to. Returned on reads; accepted on write.
@@ -75,7 +75,7 @@ impl Default for KindType {
         Self::SegmentMembership
     }
 }
-/// on_notification_action conditions: the notification action to branch on. Which actions apply depends on the sending node's channel.
+/// on_notification_action conditions: the notification action to branch on. The sending node's channel must support it. New or changed conditions can't use not_received, not_clicked, or not_opened. Older Journeys may still store and return them.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum ActionType {
     #[serde(rename = "received")]
@@ -84,6 +84,26 @@ pub enum ActionType {
     Clicked,
     #[serde(rename = "opened")]
     Opened,
+    #[serde(rename = "sent")]
+    Sent,
+    #[serde(rename = "failed")]
+    Failed,
+    #[serde(rename = "unsubscribed")]
+    Unsubscribed,
+    #[serde(rename = "reported_as_spam")]
+    ReportedAsSpam,
+    #[serde(rename = "hard_bounced")]
+    HardBounced,
+    #[serde(rename = "suppressed")]
+    Suppressed,
+    #[serde(rename = "replied")]
+    Replied,
+    #[serde(rename = "not_received")]
+    NotReceived,
+    #[serde(rename = "not_clicked")]
+    NotClicked,
+    #[serde(rename = "not_opened")]
+    NotOpened,
 }
 
 impl Default for ActionType {
