@@ -12,15 +12,19 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct JourneyEarlyExitRulesOnSegment {
-    /// Exit when the user enters any of these segments.
+    /// The user exits the Journey when they belong to any included segment and no excluded segments.
     #[serde(rename = "included_segment_ids", skip_serializing_if = "Option::is_none")]
     pub included_segment_ids: Option<Vec<String>>,
+    /// If the user belongs to any excluded segment, this rule does not trigger an exit. The response omits this field when the list is empty.
+    #[serde(rename = "excluded_segment_ids", skip_serializing_if = "Option::is_none")]
+    pub excluded_segment_ids: Option<Vec<String>>,
 }
 
 impl JourneyEarlyExitRulesOnSegment {
     pub fn new() -> JourneyEarlyExitRulesOnSegment {
         JourneyEarlyExitRulesOnSegment {
             included_segment_ids: None,
+            excluded_segment_ids: None,
         }
     }
 }
