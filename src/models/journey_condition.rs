@@ -22,7 +22,7 @@ pub struct JourneyCondition {
     /// segment_membership conditions: Segment UUIDs the user must not belong to.
     #[serde(rename = "excluded_segment_ids", skip_serializing_if = "Option::is_none")]
     pub excluded_segment_ids: Option<Vec<String>>,
-    /// on_notification_action conditions: the notification action to branch on. Which actions apply depends on the sending node's channel.
+    /// on_notification_action conditions: the notification action to branch on. The sending node's channel must support it. New or changed conditions can't use not_received, not_clicked, or not_opened. Older Journeys may still store and return them.
     #[serde(rename = "action", skip_serializing_if = "Option::is_none")]
     pub action: Option<ActionType>,
     /// on_notification_action conditions: id of the sending node this action refers to. Returned on reads; accepted on write.
@@ -37,7 +37,7 @@ pub struct JourneyCondition {
     /// Event attribute matchers, as a list of condition groups. Send a single group whose conditions are AND'd together. More than one group is rejected.
     #[serde(rename = "attributes", skip_serializing_if = "Option::is_none")]
     pub attributes: Option<Vec<Vec<crate::models::JourneyEventAttribute>>>,
-    /// event_trigger conditions: match incoming event properties against the journey's entry event. Only valid on event-triggered journeys.
+    /// event_trigger conditions: match incoming event properties against the journey's entry event. Only valid on event-triggered journeys. Each item must have entry_event_key and incoming_event_key, and both values must be non-empty strings.
     #[serde(rename = "entry_event_match_attributes", skip_serializing_if = "Option::is_none")]
     pub entry_event_match_attributes: Option<Vec<serde_json::Value>>,
 }
@@ -75,7 +75,7 @@ impl Default for KindType {
         Self::SegmentMembership
     }
 }
-/// on_notification_action conditions: the notification action to branch on. Which actions apply depends on the sending node's channel.
+/// on_notification_action conditions: the notification action to branch on. The sending node's channel must support it. New or changed conditions can't use not_received, not_clicked, or not_opened. Older Journeys may still store and return them.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum ActionType {
     #[serde(rename = "received")]
@@ -84,6 +84,26 @@ pub enum ActionType {
     Clicked,
     #[serde(rename = "opened")]
     Opened,
+    #[serde(rename = "sent")]
+    Sent,
+    #[serde(rename = "failed")]
+    Failed,
+    #[serde(rename = "unsubscribed")]
+    Unsubscribed,
+    #[serde(rename = "reported_as_spam")]
+    ReportedAsSpam,
+    #[serde(rename = "hard_bounced")]
+    HardBounced,
+    #[serde(rename = "suppressed")]
+    Suppressed,
+    #[serde(rename = "replied")]
+    Replied,
+    #[serde(rename = "not_received")]
+    NotReceived,
+    #[serde(rename = "not_clicked")]
+    NotClicked,
+    #[serde(rename = "not_opened")]
+    NotOpened,
 }
 
 impl Default for ActionType {
