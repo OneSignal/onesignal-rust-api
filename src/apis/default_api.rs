@@ -267,6 +267,7 @@ pub enum ExportEventsError {
 #[serde(untagged)]
 pub enum ExportSubscriptionsError {
     Status400(crate::models::GenericError),
+    Status403(crate::models::GenericError),
     Status429(crate::models::RateLimitError),
     DefaultResponse(crate::models::GenericError),
     UnknownValue(serde_json::Value),
@@ -670,7 +671,7 @@ pub async fn cancel_notification(configuration: &configuration::Configuration, a
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -706,7 +707,7 @@ pub async fn copy_template_to_app(configuration: &configuration::Configuration, 
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.organization_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -742,7 +743,7 @@ pub async fn create_alias(configuration: &configuration::Configuration, app_id: 
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -778,7 +779,7 @@ pub async fn create_alias_by_subscription(configuration: &configuration::Configu
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -814,7 +815,7 @@ pub async fn create_api_key(configuration: &configuration::Configuration, app_id
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.organization_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -850,7 +851,7 @@ pub async fn create_app(configuration: &configuration::Configuration, app: crate
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.organization_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -886,7 +887,7 @@ pub async fn create_custom_events(configuration: &configuration::Configuration, 
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -922,7 +923,7 @@ pub async fn create_journey(configuration: &configuration::Configuration, app_id
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -958,7 +959,7 @@ pub async fn create_notification(configuration: &configuration::Configuration, n
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -994,7 +995,7 @@ pub async fn create_segment(configuration: &configuration::Configuration, app_id
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1032,7 +1033,7 @@ pub async fn create_subscription(configuration: &configuration::Configuration, a
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1068,7 +1069,7 @@ pub async fn create_template(configuration: &configuration::Configuration, creat
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1104,7 +1105,7 @@ pub async fn create_user(configuration: &configuration::Configuration, app_id: &
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1140,7 +1141,7 @@ pub async fn delete_alias(configuration: &configuration::Configuration, app_id: 
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1175,7 +1176,7 @@ pub async fn delete_api_key(configuration: &configuration::Configuration, app_id
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.organization_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1210,7 +1211,7 @@ pub async fn delete_journey(configuration: &configuration::Configuration, app_id
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1245,7 +1246,7 @@ pub async fn delete_segment(configuration: &configuration::Configuration, app_id
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1280,7 +1281,7 @@ pub async fn delete_subscription(configuration: &configuration::Configuration, a
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1316,7 +1317,7 @@ pub async fn delete_template(configuration: &configuration::Configuration, templ
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1351,7 +1352,7 @@ pub async fn delete_user(configuration: &configuration::Configuration, app_id: &
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1386,7 +1387,7 @@ pub async fn duplicate_journey(configuration: &configuration::Configuration, app
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1424,7 +1425,7 @@ pub async fn estimate_notification_recipients(configuration: &configuration::Con
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1461,7 +1462,7 @@ pub async fn export_events(configuration: &configuration::Configuration, notific
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1482,7 +1483,7 @@ pub async fn export_events(configuration: &configuration::Configuration, notific
     }
 }
 
-/// Generate a compressed CSV export of all of your current user data This method can be used to generate a compressed CSV export of all of your current user data. It is a much faster alternative than retrieving this data using the /players API endpoint. The file will be compressed using GZip. The file may take several minutes to generate depending on the number of users in your app. The URL generated will be available for 3 days and includes random v4 uuid as part of the resource name to be unguessable. &#x1F6A7; 403 Error Responses          You can test if it is complete by making a GET request to the csv_file_url value. This file may take time to generate depending on how many device records are being pulled. If the file is not ready, a 403 error will be returned. Otherwise the file itself will be returned. &#x1F6A7; Requires Authentication Key Requires your OneSignal App's REST API Key, available in Keys & IDs. &#x1F6A7; Concurrent Exports Only one concurrent export is allowed per OneSignal account. Please ensure you have successfully downloaded the .csv.gz file before exporting another app. CSV File Format: - Default Columns:   | Field | Details |   | --- | --- |   | id | OneSignal Player Id |   | identifier | Push Token |   | session_count | Number of times they visited the app or site   | language | Device language code |   | timezone | Number of seconds away from UTC. Example: -28800 |   | game_version | Version of your mobile app gathered from Android Studio versionCode in your App/build.gradle and iOS uses kCFBundleVersionKey in Xcode. |   | device_os | Device Operating System Version. Example: 80 = Chrome 80, 9 = Android 9 |   | device_type | Device Operating System Type |   | device_model | Device Hardware String Code. Example: Mobile Web Subscribers will have `Linux armv` |   | ad_id | Based on the Google Advertising Id for Android, identifierForVendor for iOS. OptedOut means user turned off Advertising tracking on the device. |   | tags | Current OneSignal Data Tags on the device. |   | last_active | Date and time the user last opened the mobile app or visited the site. |   | playtime | Total amount of time in seconds the user had the mobile app open. |   | amount_spent |  Mobile only - amount spent in USD on In-App Purchases. |    | created_at | Date and time the device record was created in OneSignal. Mobile - first time they opened the app with OneSignal SDK. Web - first time the user subscribed to the site. |   | invalid_identifier | t = unsubscribed, f = subscibed |   | badge_count | Current number of badges on the device | - Extra Columns:   | Field | Details |   | --- | --- |   | external_user_id | Your User Id set on the device |   | notification_types | Notification types |   | location | Location points (Latitude and Longitude) set on the device. |   | country | Country code |   | rooted | Android device rooted or not |   | ip | IP Address of the device if being tracked. See Handling Personal Data. |   | web_auth | Web Only authorization key. |   | web_p256 | Web Only p256 key. | 
+/// Generate a compressed CSV export of all of your current user data This method can be used to generate a compressed CSV export of all of your current user data. It is a much faster alternative than retrieving this data using the /players API endpoint. The file will be compressed using GZip. The file may take several minutes to generate depending on the number of users in your app. The URL generated will be available for 3 days and includes random v4 uuid as part of the resource name to be unguessable. &#x1F6A7; 403 Error Responses          You can test if it is complete by making a GET request to the csv_file_url value. This file may take time to generate depending on how many device records are being pulled. If the file is not ready, a 403 error will be returned. Otherwise the file itself will be returned. &#x1F6A7; Requires Authentication Key Requires your OneSignal App's REST API Key, available in Keys & IDs. &#x1F6A7; Concurrent Exports Only one concurrent export is allowed per OneSignal account. Please ensure you have successfully downloaded the .csv.gz file before exporting another app. CSV File Format: - Default Columns:   | Field | Details |   | --- | --- |   | id | OneSignal Player Id |   | identifier | Push Token |   | session_count | Number of times they visited the app or site   | language | Device language code |   | timezone | Number of seconds away from UTC. Example: -28800 |   | game_version | Version of your mobile app gathered from Android Studio versionCode in your App/build.gradle and iOS uses kCFBundleVersionKey in Xcode. |   | device_os | Device Operating System Version. Example: 80 = Chrome 80, 9 = Android 9 |   | device_type | Device Operating System Type |   | device_model | Device Hardware String Code. Example: Mobile Web Subscribers will have `Linux armv` |   | ad_id | Based on the Google Advertising Id for Android, identifierForVendor for iOS. OptedOut means user turned off Advertising tracking on the device. |   | tags | Current OneSignal Data Tags on the device. |   | last_active | Date and time the user last opened the mobile app or visited the site. |   | playtime | Total amount of time in seconds the user had the mobile app open. |   | amount_spent |  Mobile only - amount spent in USD on In-App Purchases. |    | created_at | Date and time the device record was created in OneSignal. Mobile - first time they opened the app with OneSignal SDK. Web - first time the user subscribed to the site. |   | invalid_identifier | t = unsubscribed, f = subscibed |   | badge_count | Current number of badges on the device | - Extra Columns: set extra_fields in the request body. The extra_fields description lists the supported values. 
 pub async fn export_subscriptions(configuration: &configuration::Configuration, app_id: &str, export_subscriptions_request_body: Option<crate::models::ExportSubscriptionsRequestBody>) -> Result<crate::models::ExportSubscriptionsSuccessResponse, Error<ExportSubscriptionsError>> {
     let configuration = configuration;
 
@@ -1496,7 +1497,7 @@ pub async fn export_subscriptions(configuration: &configuration::Configuration, 
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1534,7 +1535,7 @@ pub async fn get_aliases(configuration: &configuration::Configuration, app_id: &
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1569,7 +1570,7 @@ pub async fn get_aliases_by_subscription(configuration: &configuration::Configur
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1604,7 +1605,7 @@ pub async fn get_app(configuration: &configuration::Configuration, app_id: &str)
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.organization_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1639,7 +1640,7 @@ pub async fn get_apps(configuration: &configuration::Configuration, ) -> Result<
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.organization_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1677,7 +1678,7 @@ pub async fn get_email_provider_metrics(configuration: &configuration::Configura
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1722,7 +1723,7 @@ pub async fn get_email_provider_metrics_timeseries(configuration: &configuration
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1757,7 +1758,7 @@ pub async fn get_email_reputation(configuration: &configuration::Configuration, 
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1793,7 +1794,7 @@ pub async fn get_journey_schema(configuration: &configuration::Configuration, op
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
 
     let req = req_builder.build()?;
@@ -1826,7 +1827,7 @@ pub async fn get_notification(configuration: &configuration::Configuration, app_
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1861,7 +1862,7 @@ pub async fn get_notification_history(configuration: &configuration::Configurati
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1910,7 +1911,7 @@ pub async fn get_notifications(configuration: &configuration::Configuration, app
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1958,7 +1959,7 @@ pub async fn get_outcomes(configuration: &configuration::Configuration, app_id: 
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -1996,7 +1997,7 @@ pub async fn get_segment(configuration: &configuration::Configuration, app_id: &
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2037,7 +2038,7 @@ pub async fn get_segments(configuration: &configuration::Configuration, app_id: 
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2072,7 +2073,7 @@ pub async fn get_user(configuration: &configuration::Configuration, app_id: &str
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2161,7 +2162,7 @@ pub async fn list_audit_logs(configuration: &configuration::Configuration, organ
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.organization_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2196,7 +2197,7 @@ pub async fn rotate_api_key(configuration: &configuration::Configuration, app_id
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.organization_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2231,7 +2232,7 @@ pub async fn start_live_activity(configuration: &configuration::Configuration, a
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2267,7 +2268,7 @@ pub async fn transfer_subscription(configuration: &configuration::Configuration,
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2304,7 +2305,7 @@ pub async fn unsubscribe_email_with_token(configuration: &configuration::Configu
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2339,7 +2340,7 @@ pub async fn update_api_key(configuration: &configuration::Configuration, app_id
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.organization_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2375,7 +2376,7 @@ pub async fn update_app(configuration: &configuration::Configuration, app_id: &s
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.organization_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2411,7 +2412,7 @@ pub async fn update_journey(configuration: &configuration::Configuration, app_id
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2447,7 +2448,7 @@ pub async fn update_journey_node(configuration: &configuration::Configuration, a
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2483,7 +2484,7 @@ pub async fn update_live_activity(configuration: &configuration::Configuration, 
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2519,7 +2520,7 @@ pub async fn update_segment(configuration: &configuration::Configuration, app_id
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2557,7 +2558,7 @@ pub async fn update_subscription(configuration: &configuration::Configuration, a
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2593,7 +2594,7 @@ pub async fn update_subscription_by_token(configuration: &configuration::Configu
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2630,7 +2631,7 @@ pub async fn update_template(configuration: &configuration::Configuration, templ
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2666,7 +2667,7 @@ pub async fn update_user(configuration: &configuration::Configuration, app_id: &
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2702,7 +2703,7 @@ pub async fn view_api_keys(configuration: &configuration::Configuration, app_id:
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.organization_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2737,7 +2738,7 @@ pub async fn view_journey(configuration: &configuration::Configuration, app_id: 
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2772,7 +2773,7 @@ pub async fn view_journey_stats(configuration: &configuration::Configuration, ap
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2813,7 +2814,7 @@ pub async fn view_journeys(configuration: &configuration::Configuration, app_id:
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2849,7 +2850,7 @@ pub async fn view_template(configuration: &configuration::Configuration, templat
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
@@ -2897,7 +2898,7 @@ pub async fn view_templates(configuration: &configuration::Configuration, app_id
     }
 
     // Adds a telemetry header
-    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.19.0");
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
 
     if let Some(ref token) = configuration.rest_api_key_token {
         req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
