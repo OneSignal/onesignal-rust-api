@@ -12,6 +12,7 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct CustomEventsRequest {
+    /// Array of event objects to be recorded. Maximum size of each event's properties is under 2 KB. Maximum size of request is 1 MB.
     #[serde(rename = "events")]
     pub events: Vec<crate::models::CustomEvent>,
 }

@@ -12,7 +12,7 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct CustomEvent {
-    /// The identifier or name of the event. Maximum 128 characters.
+    /// The identifier or name of the event. Maximum 512 bytes. Names are measured in bytes, so a name made of multi-byte characters reaches the limit sooner than its character count suggests.
     #[serde(rename = "name")]
     pub name: String,
     /// The external ID of the user targeted for the event. Either the user's External ID or OneSignal ID is required.

@@ -12,15 +12,21 @@
 
 #[derive(Clone, Debug, PartialEq, Default, Serialize, Deserialize)]
 pub struct ExportSubscriptionsRequestBody {
-    /// Additional fields that you wish to include. Currently supports location, country, rooted, notification_types, ip, external_user_id, web_auth, and web_p256.
+    /// Additional columns to include in the CSV, added after the default columns. If omitted, the export contains only the default columns. Supported values: external_user_id, onesignal_id, location, country, rooted, ip, web_auth, web_p256, unsubscribed_at, notification_types, timezone_id, external_id, phone_number, test_subscription_name, as_id.
     #[serde(rename = "extra_fields", skip_serializing_if = "Option::is_none")]
     pub extra_fields: Option<Vec<String>>,
     /// Export all devices with a last_active timestamp greater than this time.  Unixtime in seconds.
     #[serde(rename = "last_active_since", skip_serializing_if = "Option::is_none")]
     pub last_active_since: Option<String>,
-    /// Export all devices belonging to the segment.
+    /// The name of a segment to filter the export. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_id.
     #[serde(rename = "segment_name", skip_serializing_if = "Option::is_none")]
     pub segment_name: Option<String>,
+    /// The ID of a segment to filter the export, as a UUID. Only subscriptions that belong to this segment are included in the CSV. Cannot be sent with segment_name. Omit both fields to export all subscriptions in the app.
+    #[serde(rename = "segment_id", skip_serializing_if = "Option::is_none")]
+    pub segment_id: Option<String>,
+    /// Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided.
+    #[serde(rename = "include_unsubscribed", skip_serializing_if = "Option::is_none")]
+    pub include_unsubscribed: Option<bool>,
 }
 
 impl ExportSubscriptionsRequestBody {
@@ -29,6 +35,8 @@ impl ExportSubscriptionsRequestBody {
             extra_fields: None,
             last_active_since: None,
             segment_name: None,
+            segment_id: None,
+            include_unsubscribed: None,
         }
     }
 }

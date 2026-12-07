@@ -15,7 +15,7 @@ pub struct JourneyEventAttribute {
     /// Event attribute key.
     #[serde(rename = "key")]
     pub key: String,
-    /// Comparison operator.
+    /// Comparison operator. New or changed conditions can't use before or after. Older Journeys may still store and return them.
     #[serde(rename = "operator")]
     pub operator: OperatorType,
     /// Value to compare against. Not required for exists and not_exists.
@@ -33,7 +33,7 @@ impl JourneyEventAttribute {
     }
 }
 
-/// Comparison operator.
+/// Comparison operator. New or changed conditions can't use before or after. Older Journeys may still store and return them.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum OperatorType {
     #[serde(rename = "equal")]
