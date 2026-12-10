@@ -88,12 +88,24 @@ pub enum CreateCustomEventsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`create_in_app_message`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateInAppMessageError {
+    Status400(crate::models::GenericError),
+    Status403(crate::models::GenericError),
+    Status429(crate::models::RateLimitError),
+    DefaultResponse(crate::models::GenericError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`create_journey`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateJourneyError {
     Status400(crate::models::GenericError),
     Status403(crate::models::GenericError),
+    Status422(crate::models::GenericError),
     Status429(crate::models::RateLimitError),
     DefaultResponse(crate::models::GenericError),
     UnknownValue(serde_json::Value),
@@ -174,6 +186,17 @@ pub enum DeleteApiKeyError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`delete_in_app_message`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteInAppMessageError {
+    Status400(crate::models::GenericError),
+    Status404(crate::models::GenericError),
+    Status429(crate::models::RateLimitError),
+    DefaultResponse(crate::models::GenericError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`delete_journey`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -236,6 +259,7 @@ pub enum DuplicateJourneyError {
     Status400(crate::models::GenericError),
     Status403(crate::models::GenericError),
     Status404(crate::models::GenericError),
+    Status422(crate::models::GenericError),
     Status429(crate::models::RateLimitError),
     DefaultResponse(crate::models::GenericError),
     UnknownValue(serde_json::Value),
@@ -443,6 +467,18 @@ pub enum ListAuditLogsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`pause_or_resume_in_app_message`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PauseOrResumeInAppMessageError {
+    Status400(crate::models::GenericError),
+    Status403(crate::models::GenericError),
+    Status404(crate::models::GenericError),
+    Status429(crate::models::RateLimitError),
+    DefaultResponse(crate::models::GenericError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`rotate_api_key`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -498,6 +534,20 @@ pub enum UpdateApiKeyError {
 #[serde(untagged)]
 pub enum UpdateAppError {
     Status400(crate::models::GenericError),
+    Status429(crate::models::RateLimitError),
+    DefaultResponse(crate::models::GenericError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_in_app_message`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateInAppMessageError {
+    Status400(crate::models::GenericError),
+    Status403(crate::models::GenericError),
+    Status404(crate::models::GenericError),
+    Status409(crate::models::GenericError),
+    Status422(crate::models::GenericError),
     Status429(crate::models::RateLimitError),
     DefaultResponse(crate::models::GenericError),
     UnknownValue(serde_json::Value),
@@ -604,11 +654,45 @@ pub enum ViewApiKeysError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`view_in_app_message`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ViewInAppMessageError {
+    Status400(crate::models::GenericError),
+    Status404(crate::models::GenericError),
+    Status429(crate::models::RateLimitError),
+    DefaultResponse(crate::models::GenericError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`view_in_app_message_stats`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ViewInAppMessageStatsError {
+    Status400(crate::models::GenericError),
+    Status404(crate::models::GenericError),
+    Status429(crate::models::RateLimitError),
+    DefaultResponse(crate::models::GenericError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`view_in_app_messages`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ViewInAppMessagesError {
+    Status400(crate::models::GenericError),
+    Status403(crate::models::GenericError),
+    Status429(crate::models::RateLimitError),
+    DefaultResponse(crate::models::GenericError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`view_journey`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ViewJourneyError {
     Status404(crate::models::GenericError),
+    Status422(crate::models::GenericError),
     Status429(crate::models::RateLimitError),
     DefaultResponse(crate::models::GenericError),
     UnknownValue(serde_json::Value),
@@ -909,6 +993,42 @@ pub async fn create_custom_events(configuration: &configuration::Configuration, 
     }
 }
 
+/// Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the `id` of the new in-app message. The in-app message is shown full screen with no margin.
+pub async fn create_in_app_message(configuration: &configuration::Configuration, app_id: &str, create_in_app_message_request: crate::models::CreateInAppMessageRequest) -> Result<crate::models::InAppMessageIdResponse, Error<CreateInAppMessageError>> {
+    let configuration = configuration;
+
+    let client = &configuration.client;
+
+    let uri_str = format!("{}/apps/{app_id}/in_app_messages", configuration.base_path, app_id=crate::apis::urlencode(app_id));
+    let mut req_builder = client.request(reqwest::Method::POST, uri_str.as_str());
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    // Adds a telemetry header
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
+
+    if let Some(ref token) = configuration.rest_api_key_token {
+        req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
+    }
+    req_builder = req_builder.json(&create_in_app_message_request);
+
+    let req = req_builder.build()?;
+    let resp = client.execute(req).await?;
+
+    let status = resp.status();
+    let content = resp.text().await?;
+
+    if !status.is_client_error() && !status.is_server_error() {
+        serde_json::from_str(&content).map_err(Error::from)
+    } else {
+        let entity: Option<CreateInAppMessageError> = serde_json::from_str(&content).ok();
+        let error = ResponseContent { status: status, content: content, entity: entity };
+        Err(Error::ResponseError(error))
+    }
+}
+
 /// The Journeys API is in beta. Endpoints and response fields can still change. Create a new journey with an audience and a node graph. Journeys are always created in the draft state. The authenticated App API key must have permission to create journeys.
 pub async fn create_journey(configuration: &configuration::Configuration, app_id: &str, create_journey_request: crate::models::CreateJourneyRequest) -> Result<crate::models::Journey, Error<CreateJourneyError>> {
     let configuration = configuration;
@@ -1192,6 +1312,41 @@ pub async fn delete_api_key(configuration: &configuration::Configuration, app_id
         serde_json::from_str(&content).map_err(Error::from)
     } else {
         let entity: Option<DeleteApiKeyError> = serde_json::from_str(&content).ok();
+        let error = ResponseContent { status: status, content: content, entity: entity };
+        Err(Error::ResponseError(error))
+    }
+}
+
+/// Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+pub async fn delete_in_app_message(configuration: &configuration::Configuration, app_id: &str, in_app_message_id: &str) -> Result<crate::models::InAppMessageDeleteResponse, Error<DeleteInAppMessageError>> {
+    let configuration = configuration;
+
+    let client = &configuration.client;
+
+    let uri_str = format!("{}/apps/{app_id}/in_app_messages/{in_app_message_id}", configuration.base_path, app_id=crate::apis::urlencode(app_id), in_app_message_id=crate::apis::urlencode(in_app_message_id));
+    let mut req_builder = client.request(reqwest::Method::DELETE, uri_str.as_str());
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    // Adds a telemetry header
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
+
+    if let Some(ref token) = configuration.rest_api_key_token {
+        req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
+    }
+
+    let req = req_builder.build()?;
+    let resp = client.execute(req).await?;
+
+    let status = resp.status();
+    let content = resp.text().await?;
+
+    if !status.is_client_error() && !status.is_server_error() {
+        serde_json::from_str(&content).map_err(Error::from)
+    } else {
+        let entity: Option<DeleteInAppMessageError> = serde_json::from_str(&content).ok();
         let error = ResponseContent { status: status, content: content, entity: entity };
         Err(Error::ResponseError(error))
     }
@@ -2183,6 +2338,42 @@ pub async fn list_audit_logs(configuration: &configuration::Configuration, organ
     }
 }
 
+/// Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+pub async fn pause_or_resume_in_app_message(configuration: &configuration::Configuration, app_id: &str, in_app_message_id: &str, set_in_app_message_enabled_request: crate::models::SetInAppMessageEnabledRequest) -> Result<crate::models::InAppMessageStatusResponse, Error<PauseOrResumeInAppMessageError>> {
+    let configuration = configuration;
+
+    let client = &configuration.client;
+
+    let uri_str = format!("{}/apps/{app_id}/in_app_messages/{in_app_message_id}/set_enabled", configuration.base_path, app_id=crate::apis::urlencode(app_id), in_app_message_id=crate::apis::urlencode(in_app_message_id));
+    let mut req_builder = client.request(reqwest::Method::PUT, uri_str.as_str());
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    // Adds a telemetry header
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
+
+    if let Some(ref token) = configuration.rest_api_key_token {
+        req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
+    }
+    req_builder = req_builder.json(&set_in_app_message_enabled_request);
+
+    let req = req_builder.build()?;
+    let resp = client.execute(req).await?;
+
+    let status = resp.status();
+    let content = resp.text().await?;
+
+    if !status.is_client_error() && !status.is_server_error() {
+        serde_json::from_str(&content).map_err(Error::from)
+    } else {
+        let entity: Option<PauseOrResumeInAppMessageError> = serde_json::from_str(&content).ok();
+        let error = ResponseContent { status: status, content: content, entity: entity };
+        Err(Error::ResponseError(error))
+    }
+}
+
 /// Rotate a Rich Authentication Token (App API Key) for a OneSignal app. Rotating a key revokes the current token and generates a new one under the same configuration—ideal when a token is lost or compromised but you don’t want to recreate and reconfigure it from scratch.
 pub async fn rotate_api_key(configuration: &configuration::Configuration, app_id: &str, token_id: &str) -> Result<crate::models::CreateApiKeyResponse, Error<RotateApiKeyError>> {
     let configuration = configuration;
@@ -2393,6 +2584,42 @@ pub async fn update_app(configuration: &configuration::Configuration, app_id: &s
         serde_json::from_str(&content).map_err(Error::from)
     } else {
         let entity: Option<UpdateAppError> = serde_json::from_str(&content).ok();
+        let error = ResponseContent { status: status, content: content, entity: entity };
+        Err(Error::ResponseError(error))
+    }
+}
+
+/// Replace a custom HTML in-app message's definition. An update replaces the whole in-app message and is not a patch: `html`, `start_time`, `end_time`, and `triggers` are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+pub async fn update_in_app_message(configuration: &configuration::Configuration, app_id: &str, in_app_message_id: &str, update_in_app_message_request: crate::models::UpdateInAppMessageRequest) -> Result<crate::models::InAppMessageIdResponse, Error<UpdateInAppMessageError>> {
+    let configuration = configuration;
+
+    let client = &configuration.client;
+
+    let uri_str = format!("{}/apps/{app_id}/in_app_messages/{in_app_message_id}", configuration.base_path, app_id=crate::apis::urlencode(app_id), in_app_message_id=crate::apis::urlencode(in_app_message_id));
+    let mut req_builder = client.request(reqwest::Method::PUT, uri_str.as_str());
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    // Adds a telemetry header
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
+
+    if let Some(ref token) = configuration.rest_api_key_token {
+        req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
+    }
+    req_builder = req_builder.json(&update_in_app_message_request);
+
+    let req = req_builder.build()?;
+    let resp = client.execute(req).await?;
+
+    let status = resp.status();
+    let content = resp.text().await?;
+
+    if !status.is_client_error() && !status.is_server_error() {
+        serde_json::from_str(&content).map_err(Error::from)
+    } else {
+        let entity: Option<UpdateInAppMessageError> = serde_json::from_str(&content).ok();
         let error = ResponseContent { status: status, content: content, entity: entity };
         Err(Error::ResponseError(error))
     }
@@ -2719,6 +2946,144 @@ pub async fn view_api_keys(configuration: &configuration::Configuration, app_id:
         serde_json::from_str(&content).map_err(Error::from)
     } else {
         let entity: Option<ViewApiKeysError> = serde_json::from_str(&content).ok();
+        let error = ResponseContent { status: status, content: content, entity: entity };
+        Err(Error::ResponseError(error))
+    }
+}
+
+/// Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+pub async fn view_in_app_message(configuration: &configuration::Configuration, app_id: &str, in_app_message_id: &str) -> Result<crate::models::InAppMessageDetailResponse, Error<ViewInAppMessageError>> {
+    let configuration = configuration;
+
+    let client = &configuration.client;
+
+    let uri_str = format!("{}/apps/{app_id}/in_app_messages/{in_app_message_id}", configuration.base_path, app_id=crate::apis::urlencode(app_id), in_app_message_id=crate::apis::urlencode(in_app_message_id));
+    let mut req_builder = client.request(reqwest::Method::GET, uri_str.as_str());
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    // Adds a telemetry header
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
+
+    if let Some(ref token) = configuration.rest_api_key_token {
+        req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
+    }
+
+    let req = req_builder.build()?;
+    let resp = client.execute(req).await?;
+
+    let status = resp.status();
+    let content = resp.text().await?;
+
+    if !status.is_client_error() && !status.is_server_error() {
+        serde_json::from_str(&content).map_err(Error::from)
+    } else {
+        let entity: Option<ViewInAppMessageError> = serde_json::from_str(&content).ok();
+        let error = ResponseContent { status: status, content: content, entity: entity };
+        Err(Error::ResponseError(error))
+    }
+}
+
+/// Retrieve all-time impression and click totals for an in-app message. Without `group_by` the response is one row for the whole in-app message. With `group_by` it is one row per page, per clickable element, or per combination of the two.
+pub async fn view_in_app_message_stats(configuration: &configuration::Configuration, app_id: &str, in_app_message_id: &str, group_by: Option<Vec<String>>, click_type: Option<&str>, page_names: Option<Vec<String>>, element_names: Option<Vec<String>>, show_deleted_pages: Option<bool>, show_deleted_elements: Option<bool>) -> Result<crate::models::InAppMessageStatsResponse, Error<ViewInAppMessageStatsError>> {
+    let configuration = configuration;
+
+    let client = &configuration.client;
+
+    let uri_str = format!("{}/apps/{app_id}/in_app_messages/{in_app_message_id}/stats", configuration.base_path, app_id=crate::apis::urlencode(app_id), in_app_message_id=crate::apis::urlencode(in_app_message_id));
+    let mut req_builder = client.request(reqwest::Method::GET, uri_str.as_str());
+
+    if let Some(ref str) = group_by {
+        req_builder = match "csv" {
+            "multi" => req_builder.query(&str.into_iter().map(|p| ("group_by".to_owned(), p.to_string())).collect::<Vec<(std::string::String, std::string::String)>>()),
+            _ => req_builder.query(&[("group_by", &str.into_iter().map(|p| p.to_string()).collect::<Vec<String>>().join(",").to_string())]),
+        };
+    }
+    if let Some(ref str) = click_type {
+        req_builder = req_builder.query(&[("click_type", &str.to_string())]);
+    }
+    if let Some(ref str) = page_names {
+        req_builder = match "csv" {
+            "multi" => req_builder.query(&str.into_iter().map(|p| ("page_names".to_owned(), p.to_string())).collect::<Vec<(std::string::String, std::string::String)>>()),
+            _ => req_builder.query(&[("page_names", &str.into_iter().map(|p| p.to_string()).collect::<Vec<String>>().join(",").to_string())]),
+        };
+    }
+    if let Some(ref str) = element_names {
+        req_builder = match "csv" {
+            "multi" => req_builder.query(&str.into_iter().map(|p| ("element_names".to_owned(), p.to_string())).collect::<Vec<(std::string::String, std::string::String)>>()),
+            _ => req_builder.query(&[("element_names", &str.into_iter().map(|p| p.to_string()).collect::<Vec<String>>().join(",").to_string())]),
+        };
+    }
+    if let Some(ref str) = show_deleted_pages {
+        req_builder = req_builder.query(&[("show_deleted_pages", &str.to_string())]);
+    }
+    if let Some(ref str) = show_deleted_elements {
+        req_builder = req_builder.query(&[("show_deleted_elements", &str.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    // Adds a telemetry header
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
+
+    if let Some(ref token) = configuration.rest_api_key_token {
+        req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
+    }
+
+    let req = req_builder.build()?;
+    let resp = client.execute(req).await?;
+
+    let status = resp.status();
+    let content = resp.text().await?;
+
+    if !status.is_client_error() && !status.is_server_error() {
+        serde_json::from_str(&content).map_err(Error::from)
+    } else {
+        let entity: Option<ViewInAppMessageStatsError> = serde_json::from_str(&content).ok();
+        let error = ResponseContent { status: status, content: content, entity: entity };
+        Err(Error::ResponseError(error))
+    }
+}
+
+/// Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+pub async fn view_in_app_messages(configuration: &configuration::Configuration, app_id: &str, limit: Option<i32>, offset: Option<i32>) -> Result<crate::models::InAppMessageListResponse, Error<ViewInAppMessagesError>> {
+    let configuration = configuration;
+
+    let client = &configuration.client;
+
+    let uri_str = format!("{}/apps/{app_id}/in_app_messages", configuration.base_path, app_id=crate::apis::urlencode(app_id));
+    let mut req_builder = client.request(reqwest::Method::GET, uri_str.as_str());
+
+    if let Some(ref str) = limit {
+        req_builder = req_builder.query(&[("limit", &str.to_string())]);
+    }
+    if let Some(ref str) = offset {
+        req_builder = req_builder.query(&[("offset", &str.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+
+    // Adds a telemetry header
+    req_builder = req_builder.header("OS-Usage-Data", "kind=sdk, sdk-name=onesignal-rust, version=5.20.0");
+
+    if let Some(ref token) = configuration.rest_api_key_token {
+        req_builder = req_builder.header("Authorization", format!("Key {}", token.to_owned()));
+    }
+
+    let req = req_builder.build()?;
+    let resp = client.execute(req).await?;
+
+    let status = resp.status();
+    let content = resp.text().await?;
+
+    if !status.is_client_error() && !status.is_server_error() {
+        serde_json::from_str(&content).map_err(Error::from)
+    } else {
+        let entity: Option<ViewInAppMessagesError> = serde_json::from_str(&content).ok();
         let error = ResponseContent { status: status, content: content, entity: entity };
         Err(Error::ResponseError(error))
     }

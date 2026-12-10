@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**create_api_key**](DefaultApi.md#create_api_key) | **POST** /apps/{app_id}/auth/tokens | Create API key
 [**create_app**](DefaultApi.md#create_app) | **POST** /apps | Create an app
 [**create_custom_events**](DefaultApi.md#create_custom_events) | **POST** /apps/{app_id}/custom_events | Create custom events
+[**create_in_app_message**](DefaultApi.md#create_in_app_message) | **POST** /apps/{app_id}/in_app_messages | Create in-app message
 [**create_journey**](DefaultApi.md#create_journey) | **POST** /apps/{app_id}/journeys | Create journey
 [**create_notification**](DefaultApi.md#create_notification) | **POST** /notifications | Create notification
 [**create_segment**](DefaultApi.md#create_segment) | **POST** /apps/{app_id}/segments | Create Segment
@@ -19,6 +20,7 @@ Method | HTTP request | Description
 [**create_user**](DefaultApi.md#create_user) | **POST** /apps/{app_id}/users | 
 [**delete_alias**](DefaultApi.md#delete_alias) | **DELETE** /apps/{app_id}/users/by/{alias_label}/{alias_id}/identity/{alias_label_to_delete} | 
 [**delete_api_key**](DefaultApi.md#delete_api_key) | **DELETE** /apps/{app_id}/auth/tokens/{token_id} | Delete API key
+[**delete_in_app_message**](DefaultApi.md#delete_in_app_message) | **DELETE** /apps/{app_id}/in_app_messages/{in_app_message_id} | Delete in-app message
 [**delete_journey**](DefaultApi.md#delete_journey) | **DELETE** /apps/{app_id}/journeys/{journey_id} | Delete journey
 [**delete_segment**](DefaultApi.md#delete_segment) | **DELETE** /apps/{app_id}/segments/{segment_id} | Delete Segment
 [**delete_subscription**](DefaultApi.md#delete_subscription) | **DELETE** /apps/{app_id}/subscriptions/{subscription_id} | 
@@ -44,12 +46,14 @@ Method | HTTP request | Description
 [**get_segments**](DefaultApi.md#get_segments) | **GET** /apps/{app_id}/segments | Get Segments
 [**get_user**](DefaultApi.md#get_user) | **GET** /apps/{app_id}/users/by/{alias_label}/{alias_id} | 
 [**list_audit_logs**](DefaultApi.md#list_audit_logs) | **GET** /organizations/{organization_id}/audit_logs | List audit logs
+[**pause_or_resume_in_app_message**](DefaultApi.md#pause_or_resume_in_app_message) | **PUT** /apps/{app_id}/in_app_messages/{in_app_message_id}/set_enabled | Pause or resume in-app message
 [**rotate_api_key**](DefaultApi.md#rotate_api_key) | **POST** /apps/{app_id}/auth/tokens/{token_id}/rotate | Rotate API key
 [**start_live_activity**](DefaultApi.md#start_live_activity) | **POST** /apps/{app_id}/activities/activity/{activity_type} | Start Live Activity
 [**transfer_subscription**](DefaultApi.md#transfer_subscription) | **PATCH** /apps/{app_id}/subscriptions/{subscription_id}/owner | 
 [**unsubscribe_email_with_token**](DefaultApi.md#unsubscribe_email_with_token) | **POST** /apps/{app_id}/notifications/{notification_id}/unsubscribe | Unsubscribe with token
 [**update_api_key**](DefaultApi.md#update_api_key) | **PATCH** /apps/{app_id}/auth/tokens/{token_id} | Update API key
 [**update_app**](DefaultApi.md#update_app) | **PUT** /apps/{app_id} | Update an app
+[**update_in_app_message**](DefaultApi.md#update_in_app_message) | **PUT** /apps/{app_id}/in_app_messages/{in_app_message_id} | Update in-app message
 [**update_journey**](DefaultApi.md#update_journey) | **PATCH** /apps/{app_id}/journeys/{journey_id} | Update journey
 [**update_journey_node**](DefaultApi.md#update_journey_node) | **PATCH** /apps/{app_id}/journeys/{journey_id}/nodes/{node_id} | Update journey node
 [**update_live_activity**](DefaultApi.md#update_live_activity) | **POST** /apps/{app_id}/live_activities/{activity_id}/notifications | Update a Live Activity via Push
@@ -59,6 +63,9 @@ Method | HTTP request | Description
 [**update_template**](DefaultApi.md#update_template) | **PATCH** /templates/{template_id} | Update template
 [**update_user**](DefaultApi.md#update_user) | **PATCH** /apps/{app_id}/users/by/{alias_label}/{alias_id} | 
 [**view_api_keys**](DefaultApi.md#view_api_keys) | **GET** /apps/{app_id}/auth/tokens | View API keys
+[**view_in_app_message**](DefaultApi.md#view_in_app_message) | **GET** /apps/{app_id}/in_app_messages/{in_app_message_id} | View in-app message
+[**view_in_app_message_stats**](DefaultApi.md#view_in_app_message_stats) | **GET** /apps/{app_id}/in_app_messages/{in_app_message_id}/stats | View in-app message stats
+[**view_in_app_messages**](DefaultApi.md#view_in_app_messages) | **GET** /apps/{app_id}/in_app_messages | View in-app messages
 [**view_journey**](DefaultApi.md#view_journey) | **GET** /apps/{app_id}/journeys/{journey_id} | View journey
 [**view_journey_stats**](DefaultApi.md#view_journey_stats) | **GET** /apps/{app_id}/journeys/{journey_id}/stats | View journey stats
 [**view_journeys**](DefaultApi.md#view_journeys) | **GET** /apps/{app_id}/journeys | View journeys
@@ -527,6 +534,68 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**serde_json::Value**](serde_json::Value.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-rust-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-rust-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-rust-api)
+
+
+## create_in_app_message
+
+> crate::models::InAppMessageIdResponse create_in_app_message(app_id, create_in_app_message_request)
+Create in-app message
+
+Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the `id` of the new in-app message. The in-app message is shown full screen with no margin.
+
+### Example
+
+```rust
+use onesignal_rust_api::apis::configuration::Configuration;
+use onesignal_rust_api::apis::default_api;
+
+use onesignal_rust_api::models;
+
+
+#[tokio::main]
+async fn main() {
+    let mut configuration = Configuration::new();
+    configuration.rest_api_key_token = Some("YOUR_REST_API_KEY".to_string());
+
+
+    // Realistic values are pulled from the spec's `example:` fields where present.
+    let app_id: &str = "YOUR_APP_ID";
+    let create_in_app_message_request: models::CreateInAppMessageRequest = models::CreateInAppMessageRequest::new(false, models::CreateInAppMessageInput::new("YOUR_IN_APP_MESSAGE_NAME".to_string(), 1, "YOUR_HTML".to_string()));
+
+    match default_api::create_in_app_message(&configuration, app_id, create_in_app_message_request).await {
+        Ok(resp) => println!("{:?}", resp),
+        Err(e @ onesignal_rust_api::apis::Error::ResponseError(_)) => {
+            // `e.error_messages()` flattens any error-envelope shape to a Vec<String>;
+            // the raw response remains on the ResponseError variant.
+            eprintln!("create_in_app_message failed: {:?}", e.error_messages());
+        }
+        Err(e) => eprintln!("create_in_app_message failed: {:?}", e),
+    }
+}
+```
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**app_id** | **String** | Your OneSignal App ID in UUID v4 format. | [required] |
+**create_in_app_message_request** | [**CreateInAppMessageRequest**](CreateInAppMessageRequest.md) |  | [required] |
+
+### Return type
+
+[**crate::models::InAppMessageIdResponse**](InAppMessageIdResponse.md)
 
 ### Authorization
 
@@ -1125,6 +1194,66 @@ Name | Type | Description  | Required | Notes
 ### Authorization
 
 [organization_api_key](https://github.com/OneSignal/onesignal-rust-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-rust-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-rust-api)
+
+
+## delete_in_app_message
+
+> crate::models::InAppMessageDeleteResponse delete_in_app_message(app_id, in_app_message_id)
+Delete in-app message
+
+Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+
+### Example
+
+```rust
+use onesignal_rust_api::apis::configuration::Configuration;
+use onesignal_rust_api::apis::default_api;
+
+
+#[tokio::main]
+async fn main() {
+    let mut configuration = Configuration::new();
+    configuration.rest_api_key_token = Some("YOUR_REST_API_KEY".to_string());
+
+
+    // Realistic values are pulled from the spec's `example:` fields where present.
+    let app_id: &str = "YOUR_APP_ID";
+    let in_app_message_id: &str = "YOUR_IN_APP_MESSAGE_ID";
+
+    match default_api::delete_in_app_message(&configuration, app_id, in_app_message_id).await {
+        Ok(resp) => println!("{:?}", resp),
+        Err(e @ onesignal_rust_api::apis::Error::ResponseError(_)) => {
+            // `e.error_messages()` flattens any error-envelope shape to a Vec<String>;
+            // the raw response remains on the ResponseError variant.
+            eprintln!("delete_in_app_message failed: {:?}", e.error_messages());
+        }
+        Err(e) => eprintln!("delete_in_app_message failed: {:?}", e),
+    }
+}
+```
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**app_id** | **String** | Your OneSignal App ID in UUID v4 format. | [required] |
+**in_app_message_id** | **String** | UUID of the in-app message to delete. | [required] |
+
+### Return type
+
+[**crate::models::InAppMessageDeleteResponse**](InAppMessageDeleteResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-rust-api#configuration)
 
 ### HTTP request headers
 
@@ -2683,6 +2812,70 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-rust-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-rust-api)
 
 
+## pause_or_resume_in_app_message
+
+> crate::models::InAppMessageStatusResponse pause_or_resume_in_app_message(app_id, in_app_message_id, set_in_app_message_enabled_request)
+Pause or resume in-app message
+
+Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+
+### Example
+
+```rust
+use onesignal_rust_api::apis::configuration::Configuration;
+use onesignal_rust_api::apis::default_api;
+
+use onesignal_rust_api::models;
+
+
+#[tokio::main]
+async fn main() {
+    let mut configuration = Configuration::new();
+    configuration.rest_api_key_token = Some("YOUR_REST_API_KEY".to_string());
+
+
+    // Realistic values are pulled from the spec's `example:` fields where present.
+    let app_id: &str = "YOUR_APP_ID";
+    let in_app_message_id: &str = "YOUR_IN_APP_MESSAGE_ID";
+    let set_in_app_message_enabled_request: models::SetInAppMessageEnabledRequest = models::SetInAppMessageEnabledRequest::new(false);
+
+    match default_api::pause_or_resume_in_app_message(&configuration, app_id, in_app_message_id, set_in_app_message_enabled_request).await {
+        Ok(resp) => println!("{:?}", resp),
+        Err(e @ onesignal_rust_api::apis::Error::ResponseError(_)) => {
+            // `e.error_messages()` flattens any error-envelope shape to a Vec<String>;
+            // the raw response remains on the ResponseError variant.
+            eprintln!("pause_or_resume_in_app_message failed: {:?}", e.error_messages());
+        }
+        Err(e) => eprintln!("pause_or_resume_in_app_message failed: {:?}", e),
+    }
+}
+```
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**app_id** | **String** | Your OneSignal App ID in UUID v4 format. | [required] |
+**in_app_message_id** | **String** | UUID of the in-app message to pause or resume. | [required] |
+**set_in_app_message_enabled_request** | [**SetInAppMessageEnabledRequest**](SetInAppMessageEnabledRequest.md) |  | [required] |
+
+### Return type
+
+[**crate::models::InAppMessageStatusResponse**](InAppMessageStatusResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-rust-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-rust-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-rust-api)
+
+
 ## rotate_api_key
 
 > crate::models::CreateApiKeyResponse rotate_api_key(app_id, token_id)
@@ -3050,6 +3243,70 @@ Name | Type | Description  | Required | Notes
 ### Authorization
 
 [organization_api_key](https://github.com/OneSignal/onesignal-rust-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-rust-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-rust-api)
+
+
+## update_in_app_message
+
+> crate::models::InAppMessageIdResponse update_in_app_message(app_id, in_app_message_id, update_in_app_message_request)
+Update in-app message
+
+Replace a custom HTML in-app message's definition. An update replaces the whole in-app message and is not a patch: `html`, `start_time`, `end_time`, and `triggers` are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+
+### Example
+
+```rust
+use onesignal_rust_api::apis::configuration::Configuration;
+use onesignal_rust_api::apis::default_api;
+
+use onesignal_rust_api::models;
+
+
+#[tokio::main]
+async fn main() {
+    let mut configuration = Configuration::new();
+    configuration.rest_api_key_token = Some("YOUR_REST_API_KEY".to_string());
+
+
+    // Realistic values are pulled from the spec's `example:` fields where present.
+    let app_id: &str = "YOUR_APP_ID";
+    let in_app_message_id: &str = "YOUR_IN_APP_MESSAGE_ID";
+    let update_in_app_message_request: models::UpdateInAppMessageRequest = models::UpdateInAppMessageRequest::new(false, models::UpdateInAppMessageInput::new("YOUR_IN_APP_MESSAGE_NAME".to_string(), 1, "YOUR_HTML".to_string(), "YOUR_START_TIME".to_string(), None, vec![models::InAppMessageTriggerSet::new(vec![models::InAppMessageTriggerCondition::new(models::in_app_message_trigger_condition::KindType::Custom, models::in_app_message_trigger_condition::OperatorType::Greater)])]));
+
+    match default_api::update_in_app_message(&configuration, app_id, in_app_message_id, update_in_app_message_request).await {
+        Ok(resp) => println!("{:?}", resp),
+        Err(e @ onesignal_rust_api::apis::Error::ResponseError(_)) => {
+            // `e.error_messages()` flattens any error-envelope shape to a Vec<String>;
+            // the raw response remains on the ResponseError variant.
+            eprintln!("update_in_app_message failed: {:?}", e.error_messages());
+        }
+        Err(e) => eprintln!("update_in_app_message failed: {:?}", e),
+    }
+}
+```
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**app_id** | **String** | Your OneSignal App ID in UUID v4 format. | [required] |
+**in_app_message_id** | **String** | UUID of the in-app message to update. | [required] |
+**update_in_app_message_request** | [**UpdateInAppMessageRequest**](UpdateInAppMessageRequest.md) |  | [required] |
+
+### Return type
+
+[**crate::models::InAppMessageIdResponse**](InAppMessageIdResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-rust-api#configuration)
 
 ### HTTP request headers
 
@@ -3626,6 +3883,200 @@ Name | Type | Description  | Required | Notes
 ### Authorization
 
 [organization_api_key](https://github.com/OneSignal/onesignal-rust-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-rust-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-rust-api)
+
+
+## view_in_app_message
+
+> crate::models::InAppMessageDetailResponse view_in_app_message(app_id, in_app_message_id)
+View in-app message
+
+Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+
+### Example
+
+```rust
+use onesignal_rust_api::apis::configuration::Configuration;
+use onesignal_rust_api::apis::default_api;
+
+
+#[tokio::main]
+async fn main() {
+    let mut configuration = Configuration::new();
+    configuration.rest_api_key_token = Some("YOUR_REST_API_KEY".to_string());
+
+
+    // Realistic values are pulled from the spec's `example:` fields where present.
+    let app_id: &str = "YOUR_APP_ID";
+    let in_app_message_id: &str = "YOUR_IN_APP_MESSAGE_ID";
+
+    match default_api::view_in_app_message(&configuration, app_id, in_app_message_id).await {
+        Ok(resp) => println!("{:?}", resp),
+        Err(e @ onesignal_rust_api::apis::Error::ResponseError(_)) => {
+            // `e.error_messages()` flattens any error-envelope shape to a Vec<String>;
+            // the raw response remains on the ResponseError variant.
+            eprintln!("view_in_app_message failed: {:?}", e.error_messages());
+        }
+        Err(e) => eprintln!("view_in_app_message failed: {:?}", e),
+    }
+}
+```
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**app_id** | **String** | Your OneSignal App ID in UUID v4 format. | [required] |
+**in_app_message_id** | **String** | UUID of the in-app message to retrieve. | [required] |
+
+### Return type
+
+[**crate::models::InAppMessageDetailResponse**](InAppMessageDetailResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-rust-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-rust-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-rust-api)
+
+
+## view_in_app_message_stats
+
+> crate::models::InAppMessageStatsResponse view_in_app_message_stats(app_id, in_app_message_id, group_by, click_type, page_names, element_names, show_deleted_pages, show_deleted_elements)
+View in-app message stats
+
+Retrieve all-time impression and click totals for an in-app message. Without `group_by` the response is one row for the whole in-app message. With `group_by` it is one row per page, per clickable element, or per combination of the two.
+
+### Example
+
+```rust
+use onesignal_rust_api::apis::configuration::Configuration;
+use onesignal_rust_api::apis::default_api;
+
+
+#[tokio::main]
+async fn main() {
+    let mut configuration = Configuration::new();
+    configuration.rest_api_key_token = Some("YOUR_REST_API_KEY".to_string());
+
+
+    // Realistic values are pulled from the spec's `example:` fields where present.
+    let app_id: &str = "YOUR_APP_ID";
+    let in_app_message_id: &str = "YOUR_IN_APP_MESSAGE_ID";
+    let group_by: Option<Vec<String>> = None;
+    let click_type: Option<&str> = None;
+    let page_names: Option<Vec<String>> = None;
+    let element_names: Option<Vec<String>> = None;
+    let show_deleted_pages: Option<bool> = None;
+    let show_deleted_elements: Option<bool> = None;
+
+    match default_api::view_in_app_message_stats(&configuration, app_id, in_app_message_id, group_by, click_type, page_names, element_names, show_deleted_pages, show_deleted_elements).await {
+        Ok(resp) => println!("{:?}", resp),
+        Err(e @ onesignal_rust_api::apis::Error::ResponseError(_)) => {
+            // `e.error_messages()` flattens any error-envelope shape to a Vec<String>;
+            // the raw response remains on the ResponseError variant.
+            eprintln!("view_in_app_message_stats failed: {:?}", e.error_messages());
+        }
+        Err(e) => eprintln!("view_in_app_message_stats failed: {:?}", e),
+    }
+}
+```
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**app_id** | **String** | Your OneSignal App ID in UUID v4 format. | [required] |
+**in_app_message_id** | **String** | UUID of the in-app message to retrieve stats for. | [required] |
+**group_by** | Option<[**Vec<String>**](String.md)> | Dimensions each row is grouped by: `page_name`, `element_name`, or both, comma-separated. Omit for a single row of totals for the whole in-app message. |  |
+**click_type** | Option<**String**> | Which clicks the `clicks` field counts. `all` counts every click. `first` counts only the first click a user makes on the in-app message. Later clicks on any element are not counted. |  |[default to all]
+**page_names** | Option<[**Vec<String>**](String.md)> | Only include these pages, comma-separated. Requires `page_name` in `group_by`. |  |
+**element_names** | Option<[**Vec<String>**](String.md)> | Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the `data-onesignal-unique-label` values. Requires `element_name` in `group_by`. |  |
+**show_deleted_pages** | Option<**bool**> | Include pages that have been removed from the in-app message. No effect without `group_by`. |  |[default to false]
+**show_deleted_elements** | Option<**bool**> | Include clickable elements that have been removed from the in-app message. No effect without `group_by`. |  |[default to false]
+
+### Return type
+
+[**crate::models::InAppMessageStatsResponse**](InAppMessageStatsResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-rust-api#configuration)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](https://github.com/OneSignal/onesignal-rust-api#full-api-reference) [[Back to README]](https://github.com/OneSignal/onesignal-rust-api)
+
+
+## view_in_app_messages
+
+> crate::models::InAppMessageListResponse view_in_app_messages(app_id, limit, offset)
+View in-app messages
+
+Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+
+### Example
+
+```rust
+use onesignal_rust_api::apis::configuration::Configuration;
+use onesignal_rust_api::apis::default_api;
+
+
+#[tokio::main]
+async fn main() {
+    let mut configuration = Configuration::new();
+    configuration.rest_api_key_token = Some("YOUR_REST_API_KEY".to_string());
+
+
+    // Realistic values are pulled from the spec's `example:` fields where present.
+    let app_id: &str = "YOUR_APP_ID";
+    let limit: Option<i32> = None;
+    let offset: Option<i32> = None;
+
+    match default_api::view_in_app_messages(&configuration, app_id, limit, offset).await {
+        Ok(resp) => println!("{:?}", resp),
+        Err(e @ onesignal_rust_api::apis::Error::ResponseError(_)) => {
+            // `e.error_messages()` flattens any error-envelope shape to a Vec<String>;
+            // the raw response remains on the ResponseError variant.
+            eprintln!("view_in_app_messages failed: {:?}", e.error_messages());
+        }
+        Err(e) => eprintln!("view_in_app_messages failed: {:?}", e),
+    }
+}
+```
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**app_id** | **String** | Your OneSignal App ID in UUID v4 format. | [required] |
+**limit** | Option<**i32**> | In-app messages per page, up to `20`. A larger value returns `20`. A value below `1` also returns `20`. |  |[default to 20]
+**offset** | Option<**i32**> | Number of in-app messages to skip. |  |[default to 0]
+
+### Return type
+
+[**crate::models::InAppMessageListResponse**](InAppMessageListResponse.md)
+
+### Authorization
+
+[rest_api_key](https://github.com/OneSignal/onesignal-rust-api#configuration)
 
 ### HTTP request headers
 
