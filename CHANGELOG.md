@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.21.0](https://github.com/OneSignal/onesignal-rust-api/compare/v5.20.0...v5.21.0) (2026-12-14)
+
+### Features
+
+* add v5.21.0 package updates ([c8abfac](https://github.com/OneSignal/onesignal-rust-api/commit/c8abfacc8e3f343413aae15ac6f45466f6be0f3d))
+* add v5.21.0 package updates ([#118](https://github.com/OneSignal/onesignal-rust-api/issues/118)) ([0355dcf](https://github.com/OneSignal/onesignal-rust-api/commit/0355dcfeba000297e84139c58dbeeff7e1040e6b)), closes [OneSignal/api-client-libraries#500](https://github.com/OneSignal/api-client-libraries/issues/500) [OneSignal/api-client-libraries#499](https://github.com/OneSignal/api-client-libraries/issues/499)
+
 ## [5.20.0](https://github.com/OneSignal/onesignal-rust-api/compare/v5.19.0...v5.20.0) (2026-12-07)
 
 ### Features
