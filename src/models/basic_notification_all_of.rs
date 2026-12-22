@@ -266,7 +266,7 @@ pub struct BasicNotificationAllOf {
     /// Channel: Email Required unless template_id is set. HTML suported The body of the email you wish to send. Typically, customers include their own HTML templates here. Must include [unsubscribe_url] in an <a> tag somewhere in the email. Note: any malformed HTML content will be sent to users. Please double-check your HTML is valid. 
     #[serde(rename = "email_body", skip_serializing_if = "Option::is_none")]
     pub email_body: Option<String>,
-    /// Channel: Email The name the email is from. If not specified, will default to \"from name\" set in the OneSignal Dashboard Email Settings. 
+    /// Channel: Email The name the email is sent from. Defaults to the Sender Name in the OneSignal Dashboard Email Settings. Supports Message Personalization (Liquid). 
     #[serde(rename = "email_from_name", skip_serializing_if = "Option::is_none")]
     pub email_from_name: Option<String>,
     /// Channel: Email The email address the email is from. If not specified, will default to \"from email\" set in the OneSignal Dashboard Email Settings. 
