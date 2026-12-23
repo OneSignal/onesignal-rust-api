@@ -84,6 +84,8 @@ pub mod estimate_notification_recipients_success_response;
 pub use self::estimate_notification_recipients_success_response::EstimateNotificationRecipientsSuccessResponse;
 pub mod export_events_success_response;
 pub use self::export_events_success_response::ExportEventsSuccessResponse;
+pub mod export_subscriptions_filter;
+pub use self::export_subscriptions_filter::ExportSubscriptionsFilter;
 pub mod export_subscriptions_request_body;
 pub use self::export_subscriptions_request_body::ExportSubscriptionsRequestBody;
 pub mod export_subscriptions_success_response;
