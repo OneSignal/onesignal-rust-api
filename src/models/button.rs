@@ -18,6 +18,9 @@ pub struct Button {
     pub text: Option<String>,
     #[serde(rename = "icon", skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
+    /// iOS 15+ only. Whether icon names a template image bundled in your app (custom) or an SF Symbol (system). Use custom or system. Defaults to custom when icon is set.
+    #[serde(rename = "icon_type", skip_serializing_if = "Option::is_none")]
+    pub icon_type: Option<String>,
 }
 
 impl Button {
@@ -26,6 +29,7 @@ impl Button {
             id,
             text: None,
             icon: None,
+            icon_type: None,
         }
     }
 }
